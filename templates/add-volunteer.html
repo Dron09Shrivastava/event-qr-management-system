@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add Volunteer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Add Volunteer</h1>
+
+        <form id="volunteerForm">
+
+            <input
+                type="text"
+                id="volunteerName"
+                placeholder="Volunteer Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="volunteerEmail"
+                placeholder="Volunteer Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="volunteerPassword"
+                placeholder="Temporary Password"
+                required
+            >
+
+            <button
+                type="submit"
+                id="volunteerBtn"
+            >
+                Add Volunteer
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script
+    src="{{ url_for('static', filename='js/add-volunteer.js') }}"
+></script>
+
+</body>
+</html>

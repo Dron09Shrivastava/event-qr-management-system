@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Entry Scanner</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+
+<div class="scanner-page">
+
+    <h1>Entry Scanner</h1>
+
+    <!-- CAMERA SCANNER -->
+
+    <div id="reader"></div>
+
+    <!-- UPLOAD QR -->
+
+    <div class="upload-section">
+
+        <input
+            type="file"
+            id="qrUpload"
+            accept="image/*"
+        >
+
+    </div>
+
+    <!-- RESULT -->
+
+    <div
+        class="scan-result"
+        id="scanResult"
+    >
+        Ready To Scan
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script
+    src="{{ url_for('static', filename='js/entry.js') }}"
+></script>
+
+</body>
+</html>

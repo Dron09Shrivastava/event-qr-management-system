@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Registered Users</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+
+<div class="participants-page">
+
+    <div class="participants-header">
+
+        <h1>Registered Participants</h1>
+
+        <p>
+            Manage and view all registered users
+        </p>
+
+    </div>
+
+    <div class="search-bar">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search participants..."
+        >
+
+    </div>
+
+    <div
+        id="usersContainer"
+        class="participants-grid"
+    >
+
+        Loading users...
+
+    </div>
+
+</div>
+
+<script
+    src="{{ url_for('static', filename='js/users.js') }}"
+></script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card dashboard-card">
+
+        <h1>Your Event Pass</h1>
+
+        <!-- USER ID -->
+
+        <div class="user-id-box">
+
+            <h2>Participant ID</h2>
+
+            <p id="participantId">
+    {{ participant_id }}
+</p>
+
+        </div>
+
+        <!-- QR CODE -->
+
+        <div class="qr-box">
+
+            <img
+    src="{{ url_for('static', filename=qr_path) }}"
+    alt="QR Code"
+    id="qrImage"
+>
+
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+
+        <button id="downloadBtn">
+            Download QR
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

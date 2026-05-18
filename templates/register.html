@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Registration</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <div class="card landscape">
+
+    <div class="form-header">
+      <h1>Register Now</h1>
+    </div>
+
+    <form id="registerForm" class="grid-form">
+
+      <!-- Left Column -->
+      <div class="form-column">
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input type="text" id="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-phone"></i>
+          <input type="text" id="phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-home"></i>
+          <input type="text" id="address" placeholder="Address" required>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="form-column">
+        <div class="input-group">
+          <i class="fa fa-university"></i>
+          <input type="text" id="college" placeholder="College Name" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-book"></i>
+          <input type="text" id="branch" placeholder="Branch / Department" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-graduation-cap"></i>
+          <input type="number" id="year" placeholder="Current Year" min="1" max="4" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" placeholder="Password" required>
+          <span class="toggle-password"><i class="fa fa-eye"></i></span>
+        </div>
+      </div>
+    </form>
+
+    <button type="submit" id="registerBtn" form="registerForm">
+      <span class="spinner"></span>
+      <i class="fa fa-user-plus"></i> Register
+    </button>
+
+    <p class="bottom-text">
+      Already Registered?
+      <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

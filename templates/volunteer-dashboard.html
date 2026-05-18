@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Volunteer Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+
+<div class="container">
+
+    <div class="dashboard-menu">
+
+        <h1>Volunteer Dashboard</h1>
+
+        <a
+            href="/volunteer/entry"
+            class="dashboard-btn entry-btn"
+        >
+            Entry Scanner
+        </a>
+
+        <a
+            href="/volunteer/exit"
+            class="dashboard-btn exit-btn"
+        >
+            Exit Scanner
+        </a>
+
+        <a
+            href="/volunteer/search"
+            class="dashboard-btn"
+        >
+            Search Participant
+        </a>
+
+        <a
+            href="/volunteer/logout"
+            class="dashboard-btn"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

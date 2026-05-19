@@ -10,50 +10,164 @@
 
     <title>Volunteer Dashboard</title>
 
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+    <!-- CSS -->
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/style.css') }}"
     >
 </head>
+
 <body>
 
-<div class="container">
+<div class="volunteer-dashboard">
 
-    <div class="dashboard-menu">
+    <!-- Sidebar -->
 
-        <h1>Volunteer Dashboard</h1>
+    <aside class="volunteer-sidebar">
 
-        <a
-            href="/volunteer/entry"
-            class="dashboard-btn entry-btn"
-        >
-            Entry Scanner
-        </a>
+        <div class="volunteer-logo">
 
-        <a
-            href="/volunteer/exit"
-            class="dashboard-btn exit-btn"
-        >
-            Exit Scanner
-        </a>
+            <i class="fa-solid fa-user-shield"></i>
 
-        <a
-            href="/volunteer/search"
-            class="dashboard-btn"
-        >
-            Search Participant
-        </a>
+            <h2>Volunteer Panel</h2>
 
-        <a
-            href="/volunteer/logout"
-            class="dashboard-btn"
-        >
-            Logout
-        </a>
+        </div>
 
-    </div>
+        <nav>
+
+            <a
+                href="/volunteer/entry"
+                class="volunteer-link entry-link"
+            >
+                <i class="fa fa-qrcode"></i>
+                Entry Scanner
+            </a>
+
+            <a
+                href="/volunteer/exit"
+                class="volunteer-link exit-link"
+            >
+                <i class="fa fa-sign-out-alt"></i>
+                Exit Scanner
+            </a>
+
+            <a
+                href="/volunteer/search"
+                class="volunteer-link"
+            >
+                <i class="fa fa-search"></i>
+                Search Participant
+            </a>
+
+            <a
+                href="/volunteer/logout"
+                class="volunteer-link logout-link"
+            >
+                <i class="fa fa-power-off"></i>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="volunteer-main">
+
+        <header class="volunteer-header">
+
+            <h1>Welcome Volunteer</h1>
+
+            <p>
+                Manage participant entry, exit, and verification
+            </p>
+
+        </header>
+
+        <!-- Stats -->
+
+        <section class="volunteer-stats">
+
+            <div class="volunteer-card">
+
+                <i class="fa fa-users"></i>
+
+                <h3>Total Participants</h3>
+
+                <p id="volunteer-total-users">0</p>
+
+            </div>
+
+            <div class="volunteer-card">
+
+                <i class="fa fa-check-circle"></i>
+
+                <h3>Checked In</h3>
+
+                <p id="volunteer-inside">0</p>
+
+            </div>
+
+            <div class="volunteer-card">
+
+                <i class="fa fa-door-open"></i>
+
+                <h3>Checked Out</h3>
+
+                <p id="volunteer-outside">0</p>
+
+            </div>
+
+        </section>
+
+        <!-- Actions -->
+
+        <section class="volunteer-actions">
+
+            <a
+                href="/volunteer/entry"
+                class="volunteer-action-btn entry-btn"
+            >
+                <i class="fa fa-qrcode"></i>
+                Start Entry Scanner
+            </a>
+
+            <a
+                href="/volunteer/exit"
+                class="volunteer-action-btn exit-btn"
+            >
+                <i class="fa fa-sign-out-alt"></i>
+                Start Exit Scanner
+            </a>
+
+            <a
+                href="/volunteer/search"
+                class="volunteer-action-btn"
+            >
+                <i class="fa fa-search"></i>
+                Search Participant
+            </a>
+
+        </section>
+
+    </main>
 
 </div>
+
+<script src="{{ url_for('static', filename='js/volunteer-dashboard.js') }}"></script>
 
 </body>
 </html>

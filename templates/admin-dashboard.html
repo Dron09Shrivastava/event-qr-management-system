@@ -43,15 +43,15 @@
     <section class="stats">
       <div class="card stat-card">
         <h3>Total Participants</h3>
-        <p id="participants-count">120</p>
+        <p id="participants-count">0</p>
       </div>
       <div class="card stat-card">
         <h3>Volunteers</h3>
-        <p id="volunteers-count">15</p>
+        <p id="volunteers-count">0</p>
       </div>
       <div class="card stat-card">
         <h3>Attendance Logs</h3>
-        <p id="logs-count">350</p>
+        <p id="logs-count">10</p>
       </div>
     </section>
 
@@ -67,11 +67,13 @@
 
 </div>
 
-<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+
 <script>
 function toggleSidebar() {
     document.querySelector(".sidebar").classList.toggle("open");
 }
 </script>
+
 </body>
 </html>

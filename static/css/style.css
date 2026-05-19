@@ -1352,3 +1352,379 @@ html, body {
     font-size: 13px;
   }
 }
+/* =========================
+   VOLUNTEER DASHBOARD
+========================= */
+
+.volunteer-dashboard{
+
+  width:100%;
+  min-height:100vh;
+
+  display:flex;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0f172a,
+      #111827
+    );
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.volunteer-sidebar{
+
+  width:260px;
+
+  background:
+    rgba(15,23,42,0.95);
+
+  backdrop-filter:blur(12px);
+
+  border-right:
+    1px solid rgba(255,255,255,0.08);
+
+  padding:30px 20px;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  height:100vh;
+}
+
+.volunteer-logo{
+
+  text-align:center;
+
+  margin-bottom:40px;
+}
+
+.volunteer-logo i{
+
+  font-size:45px;
+
+  color:#60a5fa;
+
+  margin-bottom:10px;
+}
+
+.volunteer-logo h2{
+
+  color:white;
+
+  font-size:26px;
+}
+
+.volunteer-sidebar nav{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:16px;
+}
+
+.volunteer-link{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  padding:16px 18px;
+
+  border-radius:14px;
+
+  text-decoration:none;
+
+  color:#cbd5e1;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  transition:0.3s ease;
+}
+
+.volunteer-link:hover{
+
+  transform:translateX(6px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #3b82f6
+    );
+
+  color:white;
+}
+
+.entry-link{
+
+  background:
+    linear-gradient(
+      135deg,
+      #059669,
+      #10b981
+    );
+
+  color:white;
+}
+
+.exit-link{
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #ef4444
+    );
+
+  color:white;
+}
+
+.logout-link{
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #9333ea
+    );
+
+  color:white;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.volunteer-main{
+
+  margin-left:260px;
+
+  width:calc(100% - 260px);
+
+  padding:40px;
+}
+
+.volunteer-header{
+
+  margin-bottom:40px;
+}
+
+.volunteer-header h1{
+
+  font-size:40px;
+
+  color:white;
+
+  margin-bottom:10px;
+}
+
+.volunteer-header p{
+
+  color:#94a3b8;
+
+  font-size:16px;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.volunteer-stats{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+  gap:24px;
+
+  margin-bottom:40px;
+}
+
+.volunteer-card{
+
+  background:
+    rgba(255,255,255,0.06);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  border-radius:22px;
+
+  padding:30px;
+
+  text-align:center;
+
+  backdrop-filter:blur(12px);
+
+  transition:0.3s ease;
+}
+
+.volunteer-card:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 10px 25px rgba(59,130,246,0.25);
+}
+
+.volunteer-card i{
+
+  font-size:38px;
+
+  margin-bottom:16px;
+
+  color:#60a5fa;
+}
+
+.volunteer-card h3{
+
+  color:#cbd5e1;
+
+  margin-bottom:12px;
+}
+
+.volunteer-card p{
+
+  font-size:34px;
+
+  font-weight:700;
+
+  color:white;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.volunteer-actions{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+  gap:24px;
+}
+
+.volunteer-action-btn{
+
+  padding:22px;
+
+  border-radius:18px;
+
+  text-decoration:none;
+
+  color:white;
+
+  font-weight:600;
+
+  text-align:center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #9333ea,
+      #3b82f6
+    );
+
+  transition:0.3s ease;
+}
+
+.volunteer-action-btn:hover{
+
+  transform:translateY(-5px);
+
+  box-shadow:
+    0 10px 25px rgba(59,130,246,0.3);
+}
+
+.volunteer-action-btn i{
+
+  margin-right:10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+  .volunteer-dashboard{
+
+    flex-direction:column;
+  }
+
+  .volunteer-sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+    border-right:none;
+
+    border-bottom:
+      1px solid rgba(255,255,255,0.08);
+  }
+
+  .volunteer-main{
+
+    margin-left:0;
+
+    width:100%;
+
+    padding:25px 18px;
+  }
+
+  .volunteer-header h1{
+
+    font-size:30px;
+  }
+
+  .volunteer-stats{
+
+    grid-template-columns:1fr;
+  }
+
+  .volunteer-actions{
+
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:480px){
+
+  .volunteer-header h1{
+
+    font-size:26px;
+  }
+
+  .volunteer-card{
+
+    padding:22px;
+  }
+
+  .volunteer-card p{
+
+    font-size:28px;
+  }
+
+  .volunteer-action-btn{
+
+    padding:18px;
+
+    font-size:14px;
+  }
+}

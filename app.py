@@ -450,6 +450,202 @@ def api_registered_users():
         cursor.close()
         conn.close()
 
+# =========================
+# ADMIN DASHBOARD STATS API
+# =========================
+
+@app.route("/api/admin/stats")
+def api_admin_stats():
+
+    if "admin" not in session:
+
+        return jsonify({
+            "success": False,
+            "message": "Unauthorized"
+        })
+
+    conn = get_db_connection()
+
+    cursor = conn.cursor()
+
+    try:
+
+        # TOTAL PARTICIPANTS
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM participants
+            """
+        )
+
+        participants = cursor.fetchone()[0]
+
+        # TOTAL VOLUNTEERS
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM volunteers
+            """
+        )
+
+        volunteers = cursor.fetchone()[0]
+
+        # TOTAL LOGS
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM attendance_logs
+            """
+        )
+
+        logs = cursor.fetchone()[0]
+
+        return jsonify({
+
+            "success": True,
+
+            "participants": participants,
+
+            "volunteers": volunteers,
+
+            "logs": logs
+        })
+
+    except Exception as e:
+
+        print(e)
+
+        return jsonify({
+            "success": False,
+            "message": "Failed to load stats"
+        })
+
+    finally:
+
+        cursor.close()
+        conn.close()
+
+@app.route("/api/checked-in")
+def checked_in_users():
+
+    conn = get_db_connection()
+
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute(
+            """
+            SELECT DISTINCT
+                p.participant_id,
+                p.name,
+                p.email,
+                p.phone,
+                p.college
+            FROM participants p
+            JOIN attendance_logs a
+            ON p.participant_id = a.participant_id
+            WHERE a.status = 'INSIDE'
+            """
+        )
+
+        rows = cursor.fetchall()
+
+        users = []
+
+        for row in rows:
+
+            users.append({
+
+                "participant_id": row[0],
+                "name": row[1],
+                "email": row[2],
+                "phone": row[3],
+                "college": row[4]
+            })
+
+        return jsonify({
+
+            "success": True,
+            "users": users
+        })
+
+    except Exception as e:
+
+        print(e)
+
+        return jsonify({
+
+            "success": False
+        })
+
+    finally:
+
+        cursor.close()
+        conn.close()
+
+@app.route("/api/checked-out")
+def checked_out_users():
+
+    conn = get_db_connection()
+
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute(
+            """
+            SELECT DISTINCT
+                p.participant_id,
+                p.name,
+                p.email,
+                p.phone,
+                p.college
+            FROM participants p
+            JOIN attendance_logs a
+            ON p.participant_id = a.participant_id
+            WHERE a.status = 'OUTSIDE'
+            """
+        )
+
+        rows = cursor.fetchall()
+
+        users = []
+
+        for row in rows:
+
+            users.append({
+
+                "participant_id": row[0],
+                "name": row[1],
+                "email": row[2],
+                "phone": row[3],
+                "college": row[4]
+            })
+
+        return jsonify({
+
+            "success": True,
+            "users": users
+        })
+
+    except Exception as e:
+
+        print(e)
+
+        return jsonify({
+
+            "success": False
+        })
+
+    finally:
+
+        cursor.close()
+        conn.close()
+
 
 # =========================
 # VOLUNTEER ROUTES
@@ -509,6 +705,7 @@ def volunteer_search():
         return redirect("/volunteer")
 
     return render_template("search.html")
+
 
 # =========================
 # VOLUNTEER LOGIN API

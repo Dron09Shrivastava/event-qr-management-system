@@ -646,6 +646,96 @@ def checked_out_users():
         cursor.close()
         conn.close()
 
+# =========================
+# VOLUNTEER DASHBOARD STATS
+# =========================
+
+@app.route("/api/volunteer/stats")
+def volunteer_stats():
+
+    if "volunteer" not in session:
+
+        return jsonify({
+            "success": False,
+            "message": "Unauthorized"
+        })
+
+    conn = get_db_connection()
+
+    cursor = conn.cursor()
+
+    try:
+
+        # TOTAL PARTICIPANTS
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM participants
+            """
+        )
+
+        participants = cursor.fetchone()[0]
+
+        # CHECKED IN
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM (
+            SELECT DISTINCT ON (participant_id)
+            participant_id,
+            status
+            FROM attendance_logs
+            ORDER BY participant_id, id DESC
+            ) latest
+            WHERE status = 'INSIDE'
+            """
+        )
+
+        checked_in = cursor.fetchone()[0]
+
+        # CHECKED OUT
+
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM (
+            SELECT DISTINCT ON (participant_id)
+            participant_id,
+            status
+            FROM attendance_logs
+            ORDER BY participant_id, id DESC
+            ) latest
+            WHERE status = 'OUTSIDE'
+            """
+        )
+
+        checked_out = cursor.fetchone()[0]
+
+        return jsonify({
+
+            "success": True,
+
+            "participants": participants,
+
+            "checked_in": checked_in,
+
+            "checked_out": checked_out
+        })
+
+    except Exception as e:
+
+        print(e)
+
+        return jsonify({
+            "success": False
+        })
+
+    finally:
+
+        cursor.close()
+        conn.close()
 
 # =========================
 # VOLUNTEER ROUTES

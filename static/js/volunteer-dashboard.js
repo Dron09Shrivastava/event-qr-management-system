@@ -1,14 +1,24 @@
+console.log("Volunteer Dashboard Loaded");
+
+// =========================
+// LOAD STATS
+// =========================
+
 async function loadVolunteerStats() {
 
     try {
 
         const response =
-            await fetch("/api/admin/stats");
+            await fetch("/api/volunteer/stats");
 
         const data =
             await response.json();
 
+        console.log(data);
+
         if(!data.success){
+
+            console.log("Failed to load");
 
             return;
         }
@@ -21,17 +31,26 @@ async function loadVolunteerStats() {
         document.getElementById(
             "volunteer-inside"
         ).innerText =
-            data.logs;
+            data.checked_in;
 
         document.getElementById(
             "volunteer-outside"
         ).innerText =
-            data.volunteers;
+            data.checked_out;
 
-    } catch(error){
+    }
+
+    catch(error){
 
         console.log(error);
     }
 }
 
-loadVolunteerStats();
+// =========================
+// START
+// =========================
+
+window.onload = function(){
+
+    loadVolunteerStats();
+};
